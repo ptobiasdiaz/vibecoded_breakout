@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vibecoded-breakout"
+version = "0.1.0"
+description = "A Breakout game built with pygame-ce."
+license-files = ["LICENSE"]
+dependencies = ["pygame-ce"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
