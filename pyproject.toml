@@ -9,5 +9,8 @@ description = "A Breakout game built with pygame-ce."
 license-files = ["LICENSE"]
 dependencies = ["pygame-ce"]
 
+[tool.setuptools]
+include-package-data = true
+
 [tool.setuptools.packages.find]
 where = ["src"]
