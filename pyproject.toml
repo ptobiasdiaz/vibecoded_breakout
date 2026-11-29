@@ -9,6 +9,9 @@ description = "A Breakout game built with pygame-ce."
 license-files = ["LICENSE"]
 dependencies = ["pygame-ce"]
 
+[project.scripts]
+vibecoded-breakout = "vibecoded_breakout.game:main"
+
 [tool.setuptools]
 include-package-data = true
 
