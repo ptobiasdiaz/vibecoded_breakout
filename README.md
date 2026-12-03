@@ -18,6 +18,8 @@ La ventana muestra el texto del asset de muestra incluido en el paquete. Ciérra
 
 ## Funciones puras de puntuación y progresión
 
+Los módulos de puntuación y progresión no importan `pygame` y los ejemplos pueden ejecutarse sin inicializarlo.
+
 Puedes ejecutar los ejemplos desde la raíz del repositorio con `PYTHONPATH=src python3`, sin instalar Pygame.
 
 `calculate_points(base_points, streak_length)` recibe los puntos base y la longitud de la racha, ambos enteros no negativos. Devuelve los puntos base más un punto por cada tres jugadas de la racha.
