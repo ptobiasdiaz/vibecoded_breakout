@@ -190,7 +190,7 @@ class PygameFrontend(Generic[World]):
                 self._text("PAUSA", (400, 225), title=True)
                 self._choices(("REANUDAR", GlobalAction.RESUME), ("MENÚ", GlobalAction.OPEN_MENU), top=300)
             else:
-                heading = "CAMPAÑA COMPLETADA" if screen.outcome is LevelOutcome.COMPLETED else "FIN DE PARTIDA"
+                heading = "NIVEL COMPLETADO" if screen.outcome is LevelOutcome.COMPLETED else "FIN DE PARTIDA"
                 self._text(heading, (400, 225))
                 self._choices(("REINTENTAR", GlobalAction.RESTART_LEVEL), ("MENÚ", GlobalAction.OPEN_MENU), top=300)
         elif isinstance(screen, CreditsScreen):
