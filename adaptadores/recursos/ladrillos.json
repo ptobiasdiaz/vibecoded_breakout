@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "levels": [
+    {
+      "id": "patio-del-aljibe",
+      "title": "Patio del aljibe",
+      "data": {"rows": ["..######..", "..######.."]}
+    },
+    {
+      "id": "galeria-de-sal",
+      "title": "Galería de sal",
+      "data": {"rows": ["##########", "##......##", "##..##..##", "##########"]}
+    },
+    {
+      "id": "observatorio",
+      "title": "Observatorio",
+      "data": {"rows": ["....##....", "...####...", "..######..", ".########.", "..##..##.."]}
+    }
+  ]
+}

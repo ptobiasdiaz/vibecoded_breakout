@@ -9,13 +9,13 @@ description = "Contratos y adaptadores locales para el juego de campaña"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "GPL-3.0-only"
-dependencies = ["pygame>=2.6,<3"]
+dependencies = ["pygame-ce>=2.5,<3"]
 
 [project.scripts]
-campana-local = "adaptadores.__main__:main"
+campana-local = "adaptadores.arranque:main"
 
 [tool.setuptools.packages.find]
-include = ["adaptadores*", "contracts*"]
+include = ["adaptadores*", "contracts*", "frontend*", "motor*"]
 namespaces = false
 
 [tool.setuptools.package-data]

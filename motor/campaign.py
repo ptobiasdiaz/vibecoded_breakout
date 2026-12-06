@@ -4,7 +4,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from math import inf
 
-from contracts.actions import GameAction
+from contracts.actions import GameAction, MovePaddle
 from contracts.levels import LevelDefinition
 from contracts.screens import GameScreen, LevelSummary, ResultScreen
 from contracts.simulation import (
@@ -168,17 +168,16 @@ class Campaign:
             return ResultScreen(game, self._outcome)
         return game
 
-    def step(self, actions: Iterable[GameAction] = ()) -> tuple[Event, ...]:
+    def step(self, actions: Iterable[GameAction | MovePaddle] = ()) -> tuple[Event, ...]:
         if self._outcome is not None:
             return ()
         self._tick += 1
         for action in actions:
             if action in (GameAction.MOVE_LEFT, GameAction.MOVE_RIGHT):
                 delta = -PADDLE_STEP if action is GameAction.MOVE_LEFT else PADDLE_STEP
-                x = max(0, min(WIDTH - self._paddle.width, self._paddle.x + delta))
-                self._paddle = replace(self._paddle, x=x)
-                if self._ball.vy == 0:
-                    self._ball = replace(self._ball, x=x + self._paddle.width / 2)
+                self._move_paddle(self._paddle.x + delta)
+            elif isinstance(action, MovePaddle):
+                self._move_paddle(action.x * WIDTH - self._paddle.width / 2)
             elif action is GameAction.PRIMARY and self._ball.vy == 0:
                 self._ball = replace(self._ball, vx=2, vy=-4)
 
@@ -186,6 +185,12 @@ class Campaign:
         if self._ball.vy != 0:
             self._move_ball(events)
         return tuple(events)
+
+    def _move_paddle(self, left: float) -> None:
+        x = max(0, min(WIDTH - self._paddle.width, left))
+        self._paddle = replace(self._paddle, x=x)
+        if self._ball.vy == 0:
+            self._ball = replace(self._ball, x=x + self._paddle.width / 2)
 
     def _hits(self, ball: Ball) -> Iterable[_Hit]:
         if ball.vx < 0:
