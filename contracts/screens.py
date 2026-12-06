@@ -38,4 +38,34 @@ class ResultScreen(Generic[WorldView]):
     outcome: LevelOutcome
 
 
-ScreenSnapshot = MenuScreen | GameScreen[WorldView] | PausedScreen[WorldView] | ResultScreen[WorldView]
+@dataclass(frozen=True)
+class CreditsScreen:
+    lines: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class ScoreEntry:
+    initials: str
+    score: int
+
+
+@dataclass(frozen=True)
+class ScoresScreen:
+    entries: tuple[ScoreEntry, ...]
+
+
+@dataclass(frozen=True)
+class OptionsScreen:
+    lines: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class InitialsScreen:
+    initials: str
+    score: int
+
+
+ScreenSnapshot = (
+    MenuScreen | GameScreen[WorldView] | PausedScreen[WorldView] | ResultScreen[WorldView]
+    | CreditsScreen | ScoresScreen | OptionsScreen | InitialsScreen
+)

@@ -33,10 +33,18 @@ El ejemplo ilustra la estructura común. Las reglas del juego determinan si un o
 | Contrato | Uso |
 | --- | --- |
 | `InputSource.poll()` | Consume el lote de acciones en orden de llegada. Un lote vacío indica ausencia de entradas pendientes. El adaptador traduce teclas, mandos u otras fuentes al mismo vocabulario lógico. |
-| `GlobalAction` y `SelectLevel` | La aplicación procesa salir, abrir el menú, pausar, reanudar, reiniciar y seleccionar por identificador. La aplicación decide si la acción es válida en la pantalla actual. |
+| `GlobalAction` y `SelectLevel` | La aplicación procesa salir, abrir el menú, iniciar una partida, abrir puntuaciones u opciones, continuar desde créditos, pausar, reanudar, reiniciar y seleccionar por identificador. La aplicación decide si la acción es válida en la pantalla actual. |
 | `GameAction` | Movimiento en cuatro direcciones y acción principal. La aplicación entrega estas acciones a la simulación durante la partida. El adaptador puede emitir acciones repetidas cuando corresponda. |
-| `Presenter.render()` | Recibe una instantánea completa del menú, partida, pausa o resultado. Menú conserva el orden del catálogo. Pausa conserva la última vista y resultado incluye la vista final y el desenlace. El contador de simulación comienza en cero para cada intento. |
+| `MovePaddle` | Solicita una posición horizontal normalizada en el campo. La simulación decide cómo aplicar la posición a la pala. |
+| `EnterInitialsText` e `InitialsAction` | Entregan texto, borrado y confirmación. La aplicación valida y refleja las iniciales en la siguiente instantánea. |
+| `Presenter.render()` | Recibe una instantánea completa de créditos, menú, partida, pausa, resultado, puntuaciones, opciones o iniciales. Menú conserva el orden del catálogo. Pausa conserva la última vista y resultado incluye la vista final y el desenlace. El contador de simulación comienza en cero para cada intento. |
 | `SimulationEvent` | `LevelStarted` marca el inicio de un intento y `LevelFinished` indica que se completó o falló. `GameplayEvent` transporta un detalle tipado de las reglas. El orden del lote refleja el orden de emisión. |
 | `AudioOutput.play()` | Recibe cada lote de eventos recién emitidos una vez. El adaptador decide qué eventos reproducir y qué recursos usar. |
 
 Las instantáneas y los eventos son valores de solo lectura. Los tipos concretos que se inserten en ellos también deben ser inmutables o representar una copia independiente del estado vivo. Las vistas contienen datos de juego y excluyen superficies, sonidos y objetos de entrada de la biblioteca gráfica.
+
+El arranque puede usar una misma instancia de `frontend.PygameFrontend` como
+`Presenter` e `InputSource`. El adaptador requiere pygame-ce y recibe una
+superficie de destino y una función que proyecta la vista del mundo en
+`frontend.GameGeometry`. El arranque debe inicializar el vídeo y puede activar
+la repetición de teclas con `pygame.key.set_repeat` para el movimiento continuo.
