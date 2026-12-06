@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "campana-local"
+version = "0.1.0"
+description = "Contratos y adaptadores locales para el juego de campaña"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+dependencies = ["pygame>=2.6,<3"]
+
+[project.scripts]
+campana-local = "adaptadores.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["adaptadores*", "contracts*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"adaptadores.recursos" = ["*.json"]
