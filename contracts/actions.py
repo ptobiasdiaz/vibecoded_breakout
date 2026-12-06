@@ -10,6 +10,10 @@ class GlobalAction(Enum):
     PAUSE = "pause"
     RESUME = "resume"
     RESTART_LEVEL = "restart_level"
+    START_GAME = "start_game"
+    OPEN_SCORES = "open_scores"
+    OPEN_OPTIONS = "open_options"
+    CONTINUE = "continue"
 
 
 @dataclass(frozen=True)
@@ -25,4 +29,21 @@ class GameAction(Enum):
     PRIMARY = "primary"
 
 
-InputAction = GlobalAction | SelectLevel | GameAction
+@dataclass(frozen=True)
+class MovePaddle:
+    """Posición horizontal solicitada, entre 0 (izquierda) y 1 (derecha)."""
+
+    x: float
+
+
+@dataclass(frozen=True)
+class EnterInitialsText:
+    text: str
+
+
+class InitialsAction(Enum):
+    BACKSPACE = "backspace"
+    SUBMIT = "submit"
+
+
+InputAction = GlobalAction | SelectLevel | GameAction | MovePaddle | EnterInitialsText | InitialsAction
