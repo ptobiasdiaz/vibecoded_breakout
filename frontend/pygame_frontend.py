@@ -61,6 +61,8 @@ class GameGeometry:
     paddle: Rectangle
     ball: tuple[float, float, float]
     bricks: tuple[Rectangle, ...] = ()
+    score: int | None = None
+    lives: int | None = None
 
 
 @dataclass(frozen=True)
@@ -129,6 +131,10 @@ class PygameFrontend(Generic[World]):
         self._text(screen.level.title, (400, 50))
         pygame.draw.rect(self.canvas, PANEL, COURT)
         geometry = self.project_world(screen.world)
+        if geometry.score is not None:
+            self._text(f"Puntos  {geometry.score}", (138, 50))
+        if geometry.lives is not None:
+            self._text(f"Vidas  {geometry.lives}", (662, 50))
         previous_clip = self.canvas.get_clip()
         self.canvas.set_clip(COURT)
         try:
@@ -201,12 +207,19 @@ class PygameFrontend(Generic[World]):
         elif isinstance(screen, OptionsScreen):
             self._text("OPCIONES", (400, 94), title=True)
             self._lines(screen.lines)
-            self._choices(("VOLVER", GlobalAction.OPEN_MENU))
+            self._choices(
+                ("MÚSICA  " + ("SÍ" if screen.music else "NO"), GlobalAction.TOGGLE_MUSIC),
+                ("EFECTOS  " + ("SÍ" if screen.effects else "NO"), GlobalAction.TOGGLE_EFFECTS),
+                ("VOLVER", GlobalAction.OPEN_MENU),
+                top=296,
+            )
         elif isinstance(screen, InitialsScreen):
             self._text("INTRODUCE TUS INICIALES", (400, 94), title=True)
             self._text(f"Puntuación  {screen.score}", (400, 185), color=MUTED)
             pygame.draw.rect(self.canvas, PANEL, (224, 240, 352, 112), border_radius=8)
-            self._text(screen.initials or "___", (400, 296), title=True, color=ACCENT)
+            self._text(screen.initials.ljust(3, "_"), (400, 296), title=True, color=ACCENT)
+            if screen.message:
+                self._text(screen.message, (400, 390), color=MUTED)
             self._choices(("GUARDAR", InitialsAction.SUBMIT))
 
         self._present()

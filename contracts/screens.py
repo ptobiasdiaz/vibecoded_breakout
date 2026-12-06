@@ -57,12 +57,15 @@ class ScoresScreen:
 @dataclass(frozen=True)
 class OptionsScreen:
     lines: tuple[str, ...] = ()
+    music: bool = True
+    effects: bool = True
 
 
 @dataclass(frozen=True)
 class InitialsScreen:
     initials: str
     score: int
+    message: str = ""
 
 
 ScreenSnapshot = (

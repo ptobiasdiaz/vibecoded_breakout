@@ -14,6 +14,8 @@ class GlobalAction(Enum):
     OPEN_SCORES = "open_scores"
     OPEN_OPTIONS = "open_options"
     CONTINUE = "continue"
+    TOGGLE_MUSIC = "toggle_music"
+    TOGGLE_EFFECTS = "toggle_effects"
 
 
 @dataclass(frozen=True)

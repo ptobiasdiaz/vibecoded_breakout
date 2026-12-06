@@ -1,4 +1,10 @@
-# Adaptadores locales de la campaña
+# Campaña local
+
+Instala el proyecto con `python -m pip install .` y ejecuta `campana-local`.
+Mueve la pala con el ratón o con las flechas izquierda y derecha. Lanza la
+bola con espacio o con un clic en el campo. Pulsa P para pausar y ESC para
+cerrar la aplicación. En Opciones puedes activar o silenciar la música y los
+efectos durante la sesión.
 
 ## Niveles
 
@@ -51,6 +57,6 @@ eventos en silencio. La causa del fallo queda disponible en `initialization_erro
 ## Distribución
 
 Construir la distribución fuente y la rueda desde la raíz con
-`python -m build`. El comando instalado `campana-local` valida y enumera los
-niveles empaquetados. Desde el árbol de trabajo, el equivalente es
-`python -m adaptadores`. El arranque gráfico corresponde a la aplicación.
+`python -m build`. El comando instalado `campana-local` abre el
+juego con el catálogo `adaptadores/recursos/ladrillos.json`. Usa
+`python -m adaptadores` para validar y enumerar el catálogo de mapas.
