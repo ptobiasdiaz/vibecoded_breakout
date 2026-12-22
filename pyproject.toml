@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vibecoded-breakout"
+version = "0.1.0"
+description = "Proyecto de juego 2D con pygame-ce"
+readme = "README.md"
+requires-python = ">=3.11"
+license-files = ["LICENSE"]
+dependencies = ["pygame-ce>=2.5"]
+
+[project.scripts]
+vibecoded-breakout = "vibecoded_breakout:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+vibecoded_breakout = ["resources/**/*"]
