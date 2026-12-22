@@ -1,4 +1,5 @@
 import subprocess
+import os
 import sys
 import unittest
 from importlib.metadata import distribution
@@ -14,9 +15,10 @@ class PackageTests(unittest.TestCase):
 
         self.assertIs(script.load(), vibecoded_breakout.main)
         with TemporaryDirectory() as directory:
-            output = subprocess.check_output(
-                [sys.executable, "-I", "-m", "vibecoded_breakout"],
+            subprocess.run(
+                [sys.executable, "-I", "-m", "vibecoded_breakout", "--frames", "3"],
                 cwd=directory,
-                text=True,
+                env=dict(os.environ, SDL_VIDEODRIVER="dummy"),
+                check=True,
+                timeout=10,
             )
-        self.assertEqual(output.strip(), "Vibecoded Breakout")
