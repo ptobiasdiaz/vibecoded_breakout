@@ -1,7 +1,7 @@
 # Vibecoded Breakout
 
-Base instalable para un juego 2D. Ambos puntos de entrada muestran el título
-incluido en los recursos y terminan. Esta versión aún no abre una ventana.
+Escena interactiva con pygame-ce. Mueve la pala con las flechas izquierda y derecha.
+Pulsa Esc o cierra la ventana para salir.
 
 ## Instalación
 
@@ -24,6 +24,12 @@ Con el entorno activo, puedes usar cualquiera de estos comandos desde cualquier 
 ```sh
 vibecoded-breakout
 python -m vibecoded_breakout
+```
+
+Para ejecutar tres fotogramas sin pantalla en GNU/Linux, usa
+
+```sh
+SDL_VIDEODRIVER=dummy vibecoded-breakout --frames 3
 ```
 
 ## Pruebas y distribuciones

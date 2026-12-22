@@ -1,9 +1,15 @@
 """Vibecoded Breakout."""
 
-from importlib.resources import files
+import argparse
 
 
 def main() -> None:
-    """Muestra el título incluido en la distribución."""
-    title = files(__package__).joinpath("resources", "title.txt")
-    print(title.read_text(encoding="utf-8").strip())
+    parser = argparse.ArgumentParser(description="Vibecoded Breakout")
+    parser.add_argument("--frames", type=int, help="Salir tras N fotogramas")
+    args = parser.parse_args()
+    if args.frames is not None and args.frames < 1:
+        parser.error("--frames debe ser positivo")
+
+    from .frontend import play
+
+    play(args.frames)
