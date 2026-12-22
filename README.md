@@ -55,12 +55,18 @@ python -m pip install dist/vibecoded_breakout-0.1.0.tar.gz
 
 ## Validación de instalación en GNU/Linux
 
-Ejecuta desde la raíz con Python 3.11 o posterior y soporte para `venv` y
-`ensurepip`. No hace falta activar un entorno ni instalar el proyecto antes.
+Con Python 3.11 o posterior, `venv` y `ensurepip`, instala tox una vez en
+tu entorno de desarrollo con `python -m pip install "tox>=4,<5"`. Desde la
+raíz del repositorio, ejecuta la validación completa con un solo comando.
 
 ```sh
-python3 tools/validate_install.py
+tox
 ```
+
+GitHub Actions ejecuta el mismo comando en Ubuntu con Python 3.11 en cada
+push y pull request. Tox conserva su entorno en `.tox/` y delega las
+instalaciones en `tools/validate_install.py`. También puedes ejecutar la
+prueba directamente con `python3 tools/validate_install.py`.
 
 Se necesita acceso a PyPI o un directorio con las dependencias de construcción
 y ejecución compatibles (setuptools >= 77 y pygame-ce >= 2.5). Para trabajar
